@@ -1,0 +1,1011 @@
+mlnf-mem/module_list.md 全部 60 个模块的文本内容（按编号顺序）
+可以一次性复制全部，或使用后面的 Python 脚本自动生成。
+
+模块 01–10
+
+```text
+[Module ID]
+01
+
+[Module Name]
+总控漏斗 F₀ - 全局规则中枢 (F0_Global_Rule_Center)
+
+[Responsibility]
+作为唯一全局控制核心，统一调度规则、管控子漏斗、下发存储约束
+
+[Input/Output]
+输入：各子模块上报数据、全局事件、认知层同步事件
+输出：全局规则指令、漏斗调度信号、分层存储约束下发
+```
+
+```text
+[Module ID]
+02
+
+[Module Name]
+动态子漏斗集群 F - 场景经验容器池 (F_Dynamic_Funnel_Cluster)
+
+[Responsibility]
+管理动态创建的场景化经验容器，支持按需激活与资源回收
+
+[Input/Output]
+输入：场景事件触发、外部记忆操作请求、认知层场景调度需求
+输出：目标子漏斗实例调度、集群运行状态同步
+```
+
+```text
+[Module ID]
+03
+
+[Module Name]
+L1_Storage - 临时原始记忆存储池
+
+[Responsibility]
+快速暂存新输入信息，初步分拣
+
+[Input/Output]
+输入：原始感知事件、时间戳、基础重要度
+输出：L1 层记忆条目写入确认
+```
+
+```text
+[Module ID]
+04
+
+[Module Name]
+L1_TimeDecayUnit - 短期时序衰减单元
+
+[Responsibility]
+监控 L1 条目留存时长，触发衰减标记
+
+[Input/Output]
+输入：当前时间、L1 条目创建时间
+输出：超时条目列表
+```
+
+```text
+[Module ID]
+05
+
+[Module Name]
+L1_FilterPreUnit - 初筛过滤单元
+
+[Responsibility]
+基于基础规则过滤低价值临时记忆
+
+[Input/Output]
+输入：L1 条目、过滤阈值
+输出：保留/丢弃决策
+```
+
+```text
+[Module ID]
+06
+
+[Module Name]
+L2_Storage - 近期高频记忆存储池
+
+[Responsibility]
+存储近期高频访问的经验
+
+[Input/Output]
+输入：晋升自 L1 的条目
+输出：L2 写入确认
+```
+
+```text
+[Module ID]
+07
+
+[Module Name]
+L2_TimeThresholdJudge - 层级时间阈值判定单元
+
+[Responsibility]
+判断 L2 条目是否满足晋升至 L3 的时间条件
+
+[Input/Output]
+输入：条目创建时间、当前时间、τ₂
+输出：时间达标布尔值
+```
+
+```text
+[Module ID]
+08
+
+[Module Name]
+L2_Heat&Match_Unit - 近期热度统计+基础匹配
+
+[Responsibility]
+统计复用热度，支持基础语义匹配
+
+[Input/Output]
+输入：查询请求、L2 条目集合
+输出：匹配结果 + 热度排序
+```
+
+```text
+[Module ID]
+09
+
+[Module Name]
+L3_Storage - 中期习惯记忆存储池
+
+[Responsibility]
+沉淀重要但非核心的经验，形成行为习惯雏形
+
+[Input/Output]
+输入：晋升自 L2 的条目
+输出：L3 写入确认
+```
+
+```text
+[Module ID]
+10
+
+[Module Name]
+L3_MeaningBindUnit - 意义标签绑定固化单元
+
+[Responsibility]
+将身份/目标/安全标签绑定至 L3 条目
+
+[Input/Output]
+输入：条目、意义标签集
+输出：带标签的 L3 条目
+```
+
+模块 11–20
+
+```text
+[Module ID]
+11
+
+[Module Name]
+L3_Similar&Merge_Unit - 中期相似记忆匹配+归并
+
+[Responsibility]
+检测相似条目并执行合并
+
+[Input/Output]
+输入：新条目、L3 条目池
+输出：合并后条目或新插入标识
+```
+
+```text
+[Module ID]
+12
+
+[Module Name]
+L4_Storage - 长期技能&关键经验存储池
+
+[Responsibility]
+固化关键经验与跨场景技能
+
+[Input/Output]
+输入：晋升自 L3 的条目
+输出：L4 写入确认
+```
+
+```text
+[Module ID]
+13
+
+[Module Name]
+L4_ReinforceUnit - 复用权重强化单元
+
+[Responsibility]
+根据复用次数持续强化 L4 条目权重
+
+[Input/Output]
+输入：条目 ID、调用事件
+输出：更新后的权重值
+```
+
+```text
+[Module ID]
+14
+
+[Module Name]
+L4_AbstractExtractUnit - 经验抽象提炼单元
+
+[Responsibility]
+从具体经验中提取通用规则
+
+[Input/Output]
+输入：L4 条目集合
+输出：抽象知识条目（送入知识库）
+```
+
+```text
+[Module ID]
+15
+
+[Module Name]
+L5_Storage - 核心底线&偏好固化存储池
+
+[Responsibility]
+存储终身关键经验、安全硬约束、个体核心偏好
+
+[Input/Output]
+输入：高显著性事件或晋升条目
+输出：L5 写入确认（仅首次）
+```
+
+```text
+[Module ID]
+16
+
+[Module Name]
+L5_SafetyLockUnit - 安全规则硬锁定单元
+
+[Responsibility]
+确保安全相关条目不可覆盖、不可删除
+
+[Input/Output]
+输入：待写入条目、安全标签
+输出：锁定状态确认
+```
+
+```text
+[Module ID]
+17
+
+[Module Name]
+L5_NoEdit&ReadOnly_Unit - 核心记忆防篡改+高层只读管控
+
+[Responsibility]
+实施 L5 层只读访问控制
+
+[Input/Output]
+输入：读写请求、用户权限
+输出：允许/拒绝决策
+```
+
+```text
+[Module ID]
+18
+
+[Module Name]
+Driver_S_DirectL5_Unit - 显著性驱动+高优事件直达L5
+
+[Responsibility]
+高风险/高奖励事件直接写入 L5
+
+[Input/Output]
+输入：事件、显著性评分 S
+输出：L5 写入请求
+```
+
+```text
+[Module ID]
+19
+
+[Module Name]
+Driver_V_Meaning - 意义标签价值驱动单元
+
+[Responsibility]
+计算意义标签对重要度的贡献 V
+
+[Input/Output]
+输入：事件、身份/目标配置
+输出：V ∈ [0,1]
+```
+
+```text
+[Module ID]
+20
+
+[Module Name]
+Driver_C_Repeat&Count - 复用计数统计+习惯强化
+
+[Responsibility]
+维护每个条目的复用计数 C
+
+[Input/Output]
+输入：条目 ID、调用事件
+输出：当前 C 值
+```
+
+模块 21–30
+
+```text
+[Module ID]
+21
+
+[Module Name]
+I0_BaseScore_Unit - 基础重要度统一赋值
+
+[Responsibility]
+基于事件类型与安全相关性计算 I₀
+
+[Input/Output]
+输入：事件元数据
+输出：I₀ ∈ [0,1]
+```
+
+```text
+[Module ID]
+22
+
+[Module Name]
+Coeff_Config_Unit - 三权重系数配置单元
+
+[Responsibility]
+管理 α, β, γ 系数配置
+
+[Input/Output]
+输入：配置文件/运行时参数
+输出：(α, β, γ) 元组
+```
+
+```text
+[Module ID]
+23
+
+[Module Name]
+I_Calc_Unit - 综合重要度聚合计算单元
+
+[Responsibility]
+计算最终重要度 I = I₀ + α·S + β·V + γ·C
+
+[Input/Output]
+输入：I₀, S, V, C, coeffs
+输出：归一化 I ∈ [0,1]
+```
+
+```text
+[Module ID]
+24
+
+[Module Name]
+Mem_Item_Unit - 个体经验记忆条目结构化+入库校验
+
+[Responsibility]
+定义经验条目结构，执行入库前校验
+
+[Input/Output]
+输入：原始事件数据
+输出：标准化 ExperienceEntry 对象
+```
+
+```text
+[Module ID]
+25
+
+[Module Name]
+Know_Item_Unit - 通用知识规则条目结构化单元
+
+[Responsibility]
+定义知识条目结构（流程/规则/策略）
+
+[Input/Output]
+输入：教学/总结数据
+输出：标准化 KnowledgeEntry 对象
+```
+
+```text
+[Module ID]
+26
+
+[Module Name]
+Promotion_Condition_Judge - 记忆晋升双条件判定
+
+[Responsibility]
+判断是否同时满足时间与重要度晋升条件
+
+[Input/Output]
+输入：T, τ, I, θ
+输出：晋升允许布尔值
+```
+
+```text
+[Module ID]
+27
+
+[Module Name]
+Layer_Transfer_Unit - 层级单向搬运写入单元
+
+[Responsibility]
+执行记忆条目从低层到高层的单向迁移
+
+[Input/Output]
+输入：条目、源层、目标层
+输出：迁移成功确认
+```
+
+```text
+[Module ID]
+28
+
+[Module Name]
+Forget_Threshold_Judge - 遗忘阈值判定单元
+
+[Responsibility]
+判断条目是否低于遗忘阈值
+
+[Input/Output]
+输入：I, θ_forget
+输出：应遗忘布尔值
+```
+
+```text
+[Module ID]
+29
+
+[Module Name]
+Min_Count_Check - 最低复用次数校验单元
+
+[Responsibility]
+检查复用次数是否低于最小留存要求
+
+[Input/Output]
+输入：C, c_min
+输出：应保留布尔值
+```
+
+```text
+[Module ID]
+30
+
+[Module Name]
+Redundancy_Prune_Unit - 冗余记忆删除/归档单元
+
+[Responsibility]
+执行低价值记忆的清理或冷归档
+
+[Input/Output]
+输入：待处理条目列表
+输出：清理完成报告
+```
+
+模块 31–40
+
+```text
+[Module ID]
+31
+
+[Module Name]
+Funnel_Create_Unit - 新子漏斗动态创建单元
+
+[Responsibility]
+按需创建新子漏斗实例
+
+[Input/Output]
+输入：场景事件、语义特征
+输出：新 Funnel ID
+```
+
+```text
+[Module ID]
+32
+
+[Module Name]
+Funnel_Nmax_Limit - 全局漏斗数量上限管控
+
+[Responsibility]
+确保子漏斗总数 ≤ Nmax
+
+[Input/Output]
+输入：当前数量、Nmax
+输出：允许创建布尔值
+```
+
+```text
+[Module ID]
+33
+
+[Module Name]
+Funnel_Idle&Recycle_Unit - 闲置检测+回收一体化
+
+[Responsibility]
+检测并回收长期未用子漏斗
+
+[Input/Output]
+输入：漏斗元数据、当前时间
+输出：回收漏斗 ID 列表
+```
+
+```text
+[Module ID]
+34
+
+[Module Name]
+Funnel_Merge_Unit - 漏斗合并执行
+
+[Responsibility]
+合并语义相似的子漏斗
+
+[Input/Output]
+输入：漏斗 A, 漏斗 B
+输出：合并后漏斗 ID
+```
+
+```text
+[Module ID]
+35
+
+[Module Name]
+Convergence_Trigger_Detect - 收敛触发检测
+
+[Responsibility]
+检测是否达到 Nmax 触发收敛
+
+[Input/Output]
+输入：当前漏斗数、Nmax
+输出：收敛阶段标志
+```
+
+```text
+[Module ID]
+36
+
+[Module Name]
+Global_Rule_Unify - 全漏斗规则统一约束
+
+[Responsibility]
+确保所有子漏斗遵守同一套晋升/遗忘规则
+
+[Input/Output]
+输入：全局规则、漏斗实例
+输出：规则同步确认
+```
+
+```text
+[Module ID]
+37
+
+[Module Name]
+Behavior_Tendency_Precipitate - 个体行为偏好沉淀单元
+
+[Responsibility]
+从分散经验中沉淀稳定行为倾向
+
+[Input/Output]
+输入：多漏斗经验数据
+输出：个体偏好向量
+```
+
+```text
+[Module ID]
+38
+
+[Module Name]
+Consistency_Calc_Unit - 行为分布一致性度量单元
+
+[Responsibility]
+计算行为概率分布的一致性（KL/余弦）
+
+[Input/Output]
+输入：历史行为分布、当前分布
+输出：一致性得分
+```
+
+```text
+[Module ID]
+39
+
+[Module Name]
+Funnel_Event_Bus - 子漏斗内部事件统一总线
+
+[Responsibility]
+路由子漏斗内部事件（创建/合并/访问）
+
+[Input/Output]
+输入：事件、目标漏斗
+输出：事件投递确认
+```
+
+```text
+[Module ID]
+40
+
+[Module Name]
+Global_Mem_Quota - 全局总容量配额管控
+
+[Responsibility]
+限制终身记忆总容量（1~10GB）
+
+[Input/Output]
+输入：当前用量、配额
+输出：允许写入布尔值
+```
+
+模块 41–50
+
+```text
+[Module ID]
+41
+
+[Module Name]
+Layer_Size_Limit - 五层分层配额比例限制
+
+[Responsibility]
+按 L1:10% → L5:0.1% 分配容量
+
+[Input/Output]
+输入：总配额
+输出：各层容量配置
+```
+
+```text
+[Module ID]
+42
+
+[Module Name]
+Storage_Compress&ColdArchive - 压缩+冷归档一体化
+
+[Responsibility]
+对冷数据执行压缩与归档
+
+[Input/Output]
+输入：冷记忆条目
+输出：归档路径/压缩率
+```
+
+```text
+[Module ID]
+43
+
+[Module Name]
+Resource_Balance_Unit - 冷热记忆负载均衡
+
+[Responsibility]
+动态调整内存/磁盘资源分配
+
+[Input/Output]
+输入：访问热度、资源使用率
+输出：资源重分配指令
+```
+
+```text
+[Module ID]
+44
+
+[Module Name]
+Mem_Retrieve_Unit - 条件化记忆检索查询
+
+[Responsibility]
+支持多条件（语义/时间/标签）检索
+
+[Input/Output]
+输入：查询条件
+输出：匹配条目列表
+```
+
+```text
+[Module ID]
+45
+
+[Module Name]
+Hot_Cache_Unit - 高频记忆热点缓存加速
+
+[Responsibility]
+缓存高频访问条目至内存
+
+[Input/Output]
+输入：访问请求
+输出：缓存命中/未命中
+```
+
+```text
+[Module ID]
+46
+
+[Module Name]
+Mem_Relation_Index - 跨漏斗记忆关联索引
+
+[Responsibility]
+建立跨子漏斗的记忆关联图
+
+[Input/Output]
+输入：条目关系事件
+输出：索引更新确认
+```
+
+```text
+[Module ID]
+47
+
+[Module Name]
+Mem_StateMachine_Unit - 记忆全生命周期状态机
+
+[Responsibility]
+管理条目状态（新建→晋升→遗忘）
+
+[Input/Output]
+输入：状态转移事件
+输出：新状态
+```
+
+```text
+[Module ID]
+48
+
+[Module Name]
+Batch_Task_Scheduler - 记忆后台批处理调度
+
+[Responsibility]
+调度晋升/遗忘/合并等后台任务
+
+[Input/Output]
+输入：任务队列、资源状态
+输出：任务执行计划
+```
+
+```text
+[Module ID]
+49
+
+[Module Name]
+Mem_ID_Manage - 全局记忆唯一ID索引
+
+[Responsibility]
+生成并管理全局唯一记忆 ID
+
+[Input/Output]
+输入：新条目
+输出：UUID
+```
+
+```text
+[Module ID]
+50
+
+[Module Name]
+Mem_Edit_Control - 记忆人工增删改查管控
+
+[Responsibility]
+提供运维接口干预记忆
+
+[Input/Output]
+输入：管理员指令
+输出：操作结果
+```
+
+模块 51–60
+
+```text
+[Module ID]
+51
+
+[Module Name]
+Pre_Set_Safety_Isolate - 预置记忆安全隔离
+
+[Responsibility]
+确保预置安全记忆不被覆盖
+
+[Input/Output]
+输入：预置条目
+输出：隔离确认
+```
+
+```text
+[Module ID]
+52
+
+[Module Name]
+Mem_Import_Export - 核心记忆导入导出
+
+[Responsibility]
+支持记忆迁移与备份
+
+[Input/Output]
+输入：导出范围/导入数据
+输出：文件/加载确认
+```
+
+```text
+[Module ID]
+53
+
+[Module Name]
+Inner_Conflict_Arbitration - 经验知识冲突检测+内部仲裁
+
+[Responsibility]
+消解记忆与知识库的冲突
+
+[Input/Output]
+输入：候选记忆、知识规则
+输出：仲裁后决策
+```
+
+```text
+[Module ID]
+54
+
+[Module Name]
+External_Signal_Adapter - 跨系统感知数据标准化适配器
+
+[Responsibility]
+将 ECC 感知数据转为标准记忆事件
+
+[Input/Output]
+输入：ECC 事件
+输出：标准化事件
+```
+
+```text
+[Module ID]
+55
+
+[Module Name]
+Mem_Change_Log_Unit - 记忆变更日志追溯
+
+[Responsibility]
+记录所有记忆变更操作
+
+[Input/Output]
+输入：变更事件
+输出：日志条目
+```
+
+```text
+[Module ID]
+56
+
+[Module Name]
+Timing_I_Refresh_Manager - 重要度增量定时刷新
+
+[Responsibility]
+定期刷新重要度（如复用计数更新）
+
+[Input/Output]
+输入：定时信号
+输出：刷新任务队列
+```
+
+```text
+[Module ID]
+57
+
+[Module Name]
+Layer_Security_Gate - 层级流转安全闸门
+
+[Responsibility]
+确保层级间流转符合安全规则
+
+[Input/Output]
+输入：流转请求
+输出：允许/拒绝
+```
+
+```text
+[Module ID]
+58
+
+[Module Name]
+疑问议题缓存库 (Issue_Cache_Library)
+
+[Responsibility]
+缓存 ECC 未决推理项，供后续学习
+
+[Input/Output]
+输入：ECC认知层不确定推理、逻辑断点、未完成推理、待确认认知项
+输出：待解疑问清单、延后学习任务、认知补全参考数据
+```
+
+```text
+[Module ID]
+59
+
+[Module Name]
+独立世界模型库 (World_Model_Library)
+
+[Responsibility]
+维护物理+社会双维度环境表征
+
+[Input/Output]
+输入：多模态全局感知、环境动态变更、物体特征更新、空间拓扑数据
+输出：物体属性基底、物理约束规则、实时环境图谱、场景先验数据
+```
+
+```text
+[Module ID]
+60
+
+[Module Name]
+社会心智规则库 (Social_Mind_Rules_Library)
+
+[Responsibility]
+存储社交规范与人际交互模型
+
+[Input/Output]
+输入：ECC社会心智模块社交样本、人际感知、人文行为、交互记录
+输出：社交约束准则、人情行为参考、表情交互匹配、场景礼仪规范
+```
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+批量生成脚本（Python）
+
+为了节省手动创建文件的时间，以下 Python 脚本会自动在当前目录创建 modules/ 文件夹，并生成全部 60 个 .txt 文件。
+
+```python
+import os
+
+modules = [
+    ("01", "F0_Global_Rule_Center", "总控漏斗 F₀ - 全局规则中枢", "作为唯一全局控制核心，统一调度规则、管控子漏斗、下发存储约束", "输入：各子模块上报数据、全局事件、认知层同步事件\n输出：全局规则指令、漏斗调度信号、分层存储约束下发"),
+    ("02", "F_Dynamic_Funnel_Cluster", "动态子漏斗集群 F - 场景经验容器池", "管理动态创建的场景化经验容器，支持按需激活与资源回收", "输入：场景事件触发、外部记忆操作请求、认知层场景调度需求\n输出：目标子漏斗实例调度、集群运行状态同步"),
+    ("03", "L1_Storage", "L1_Storage - 临时原始记忆存储池", "快速暂存新输入信息，初步分拣", "输入：原始感知事件、时间戳、基础重要度\n输出：L1 层记忆条目写入确认"),
+    ("04", "L1_TimeDecayUnit", "L1_TimeDecayUnit - 短期时序衰减单元", "监控 L1 条目留存时长，触发衰减标记", "输入：当前时间、L1 条目创建时间\n输出：超时条目列表"),
+    ("05", "L1_FilterPreUnit", "L1_FilterPreUnit - 初筛过滤单元", "基于基础规则过滤低价值临时记忆", "输入：L1 条目、过滤阈值\n输出：保留/丢弃决策"),
+    ("06", "L2_Storage", "L2_Storage - 近期高频记忆存储池", "存储近期高频访问的经验", "输入：晋升自 L1 的条目\n输出：L2 写入确认"),
+    ("07", "L2_TimeThresholdJudge", "L2_TimeThresholdJudge - 层级时间阈值判定单元", "判断 L2 条目是否满足晋升至 L3 的时间条件", "输入：条目创建时间、当前时间、τ₂\n输出：时间达标布尔值"),
+    ("08", "L2_HeatMatch_Unit", "L2_Heat&Match_Unit - 近期热度统计+基础匹配", "统计复用热度，支持基础语义匹配", "输入：查询请求、L2 条目集合\n输出：匹配结果 + 热度排序"),
+    ("09", "L3_Storage", "L3_Storage - 中期习惯记忆存储池", "沉淀重要但非核心的经验，形成行为习惯雏形", "输入：晋升自 L2 的条目\n输出：L3 写入确认"),
+    ("10", "L3_MeaningBindUnit", "L3_MeaningBindUnit - 意义标签绑定固化单元", "将身份/目标/安全标签绑定至 L3 条目", "输入：条目、意义标签集\n输出：带标签的 L3 条目"),
+    ("11", "L3_SimilarMerge_Unit", "L3_Similar&Merge_Unit - 中期相似记忆匹配+归并", "检测相似条目并执行合并", "输入：新条目、L3 条目池\n输出：合并后条目或新插入标识"),
+    ("12", "L4_Storage", "L4_Storage - 长期技能&关键经验存储池", "固化关键经验与跨场景技能", "输入：晋升自 L3 的条目\n输出：L4 写入确认"),
+    ("13", "L4_ReinforceUnit", "L4_ReinforceUnit - 复用权重强化单元", "根据复用次数持续强化 L4 条目权重", "输入：条目 ID、调用事件\n输出：更新后的权重值"),
+    ("14", "L4_AbstractExtractUnit", "L4_AbstractExtractUnit - 经验抽象提炼单元", "从具体经验中提取通用规则", "输入：L4 条目集合\n输出：抽象知识条目（送入知识库）"),
+    ("15", "L5_Storage", "L5_Storage - 核心底线&偏好固化存储池", "存储终身关键经验、安全硬约束、个体核心偏好", "输入：高显著性事件或晋升条目\n输出：L5 写入确认（仅首次）"),
+    ("16", "L5_SafetyLockUnit", "L5_SafetyLockUnit - 安全规则硬锁定单元", "确保安全相关条目不可覆盖、不可删除", "输入：待写入条目、安全标签\n输出：锁定状态确认"),
+    ("17", "L5_NoEditReadOnly_Unit", "L5_NoEdit&ReadOnly_Unit - 核心记忆防篡改+高层只读管控", "实施 L5 层只读访问控制", "输入：读写请求、用户权限\n输出：允许/拒绝决策"),
+    ("18", "Driver_S_DirectL5_Unit", "Driver_S_DirectL5_Unit - 显著性驱动+高优事件直达L5", "高风险/高奖励事件直接写入 L5", "输入：事件、显著性评分 S\n输出：L5 写入请求"),
+    ("19", "Driver_V_Meaning", "Driver_V_Meaning - 意义标签价值驱动单元", "计算意义标签对重要度的贡献 V", "输入：事件、身份/目标配置\n输出：V ∈ [0,1]"),
+    ("20", "Driver_C_RepeatCount", "Driver_C_Repeat&Count - 复用计数统计+习惯强化", "维护每个条目的复用计数 C", "输入：条目 ID、调用事件\n输出：当前 C 值"),
+    ("21", "I0_BaseScore_Unit", "I0_BaseScore_Unit - 基础重要度统一赋值", "基于事件类型与安全相关性计算 I₀", "输入：事件元数据\n输出：I₀ ∈ [0,1]"),
+    ("22", "Coeff_Config_Unit", "Coeff_Config_Unit - 三权重系数配置单元", "管理 α, β, γ 系数配置", "输入：配置文件/运行时参数\n输出：(α, β, γ) 元组"),
+    ("23", "I_Calc_Unit", "I_Calc_Unit - 综合重要度聚合计算单元", "计算最终重要度 I = I₀ + α·S + β·V + γ·C", "输入：I₀, S, V, C, coeffs\n输出：归一化 I ∈ [0,1]"),
+    ("24", "Mem_Item_Unit", "Mem_Item_Unit - 个体经验记忆条目结构化+入库校验", "定义经验条目结构，执行入库前校验", "输入：原始事件数据\n输出：标准化 ExperienceEntry 对象"),
+    ("25", "Know_Item_Unit", "Know_Item_Unit - 通用知识规则条目结构化单元", "定义知识条目结构（流程/规则/策略）", "输入：教学/总结数据\n输出：标准化 KnowledgeEntry 对象"),
+    ("26", "Promotion_Condition_Judge", "Promotion_Condition_Judge - 记忆晋升双条件判定", "判断是否同时满足时间与重要度晋升条件", "输入：T, τ, I, θ\n输出：晋升允许布尔值"),
+    ("27", "Layer_Transfer_Unit", "Layer_Transfer_Unit - 层级单向搬运写入单元", "执行记忆条目从低层到高层的单向迁移", "输入：条目、源层、目标层\n输出：迁移成功确认"),
+    ("28", "Forget_Threshold_Judge", "Forget_Threshold_Judge - 遗忘阈值判定单元", "判断条目是否低于遗忘阈值", "输入：I, θ_forget\n输出：应遗忘布尔值"),
+    ("29", "Min_Count_Check", "Min_Count_Check - 最低复用次数校验单元", "检查复用次数是否低于最小留存要求", "输入：C, c_min\n输出：应保留布尔值"),
+    ("30", "Redundancy_Prune_Unit", "Redundancy_Prune_Unit - 冗余记忆删除/归档单元", "执行低价值记忆的清理或冷归档", "输入：待处理条目列表\n输出：清理完成报告"),
+    ("31", "Funnel_Create_Unit", "Funnel_Create_Unit - 新子漏斗动态创建单元", "按需创建新子漏斗实例", "输入：场景事件、语义特征\n输出：新 Funnel ID"),
+    ("32", "Funnel_Nmax_Limit", "Funnel_Nmax_Limit - 全局漏斗数量上限管控", "确保子漏斗总数 ≤ Nmax", "输入：当前数量、Nmax\n输出：允许创建布尔值"),
+    ("33", "Funnel_IdleRecycle_Unit", "Funnel_Idle&Recycle_Unit - 闲置检测+回收一体化", "检测并回收长期未用子漏斗", "输入：漏斗元数据、当前时间\n输出：回收漏斗 ID 列表"),
+    ("34", "Funnel_Merge_Unit", "Funnel_Merge_Unit - 漏斗合并执行", "合并语义相似的子漏斗", "输入：漏斗 A, 漏斗 B\n输出：合并后漏斗 ID"),
+    ("35", "Convergence_Trigger_Detect", "Convergence_Trigger_Detect - 收敛触发检测", "检测是否达到 Nmax 触发收敛", "输入：当前漏斗数、Nmax\n输出：收敛阶段标志"),
+    ("36", "Global_Rule_Unify", "Global_Rule_Unify - 全漏斗规则统一约束", "确保所有子漏斗遵守同一套晋升/遗忘规则", "输入：全局规则、漏斗实例\n输出：规则同步确认"),
+    ("37", "Behavior_Tendency_Precipitate", "Behavior_Tendency_Precipitate - 个体行为偏好沉淀单元", "从分散经验中沉淀稳定行为倾向", "输入：多漏斗经验数据\n输出：个体偏好向量"),
+    ("38", "Consistency_Calc_Unit", "Consistency_Calc_Unit - 行为分布一致性度量单元", "计算行为概率分布的一致性（KL/余弦）", "输入：历史行为分布、当前分布\n输出：一致性得分"),
+    ("39", "Funnel_Event_Bus", "Funnel_Event_Bus - 子漏斗内部事件统一总线", "路由子漏斗内部事件（创建/合并/访问）", "输入：事件、目标漏斗\n输出：事件投递确认"),
+    ("40", "Global_Mem_Quota", "Global_Mem_Quota - 全局总容量配额管控", "限制终身记忆总容量（1~10GB）", "输入：当前用量、配额\n输出：允许写入布尔值"),
+    ("41", "Layer_Size_Limit", "Layer_Size_Limit - 五层分层配额比例限制", "按 L1:10% → L5:0.1% 分配容量", "输入：总配额\n输出：各层容量配置"),
+    ("42", "Storage_CompressColdArchive", "Storage_Compress&ColdArchive - 压缩+冷归档一体化", "对冷数据执行压缩与归档", "输入：冷记忆条目\n输出：归档路径/压缩率"),
+    ("43", "Resource_Balance_Unit", "Resource_Balance_Unit - 冷热记忆负载均衡", "动态调整内存/磁盘资源分配", "输入：访问热度、资源使用率\n输出：资源重分配指令"),
+    ("44", "Mem_Retrieve_Unit", "Mem_Retrieve_Unit - 条件化记忆检索查询", "支持多条件（语义/时间/标签）检索", "输入：查询条件\n输出：匹配条目列表"),
+    ("45", "Hot_Cache_Unit", "Hot_Cache_Unit - 高频记忆热点缓存加速", "缓存高频访问条目至内存", "输入：访问请求\n输出：缓存命中/未命中"),
+    ("46", "Mem_Relation_Index", "Mem_Relation_Index - 跨漏斗记忆关联索引", "建立跨子漏斗的记忆关联图", "输入：条目关系事件\n输出：索引更新确认"),
+    ("47", "Mem_StateMachine_Unit", "Mem_StateMachine_Unit - 记忆全生命周期状态机", "管理条目状态（新建→晋升→遗忘）", "输入：状态转移事件\n输出：新状态"),
+    ("48", "Batch_Task_Scheduler", "Batch_Task_Scheduler - 记忆后台批处理调度", "调度晋升/遗忘/合并等后台任务", "输入：任务队列、资源状态\n输出：任务执行计划"),
+    ("49", "Mem_ID_Manage", "Mem_ID_Manage - 全局记忆唯一ID索引", "生成并管理全局唯一记忆 ID", "输入：新条目\n输出：UUID"),
+    ("50", "Mem_Edit_Control", "Mem_Edit_Control - 记忆人工增删改查管控", "提供运维接口干预记忆", "输入：管理员指令\n输出：操作结果"),
+    ("51", "Pre_Set_Safety_Isolate", "Pre_Set_Safety_Isolate - 预置记忆安全隔离", "确保预置安全记忆不被覆盖", "输入：预置条目\n输出：隔离确认"),
+    ("52", "Mem_Import_Export", "Mem_Import_Export - 核心记忆导入导出", "支持记忆迁移与备份", "输入：导出范围/导入数据\n输出：文件/加载确认"),
+    ("53", "Inner_Conflict_Arbitration", "Inner_Conflict_Arbitration - 经验知识冲突检测+内部仲裁", "消解记忆与知识库的冲突", "输入：候选记忆、知识规则\n输出：仲裁后决策"),
+    ("54", "External_Signal_Adapter", "External_Signal_Adapter - 跨系统感知数据标准化适配器", "将 ECC 感知数据转为标准记忆事件", "输入：ECC 事件\n输出：标准化事件"),
+    ("55", "Mem_Change_Log_Unit", "Mem_Change_Log_Unit - 记忆变更日志追溯", "记录所有记忆变更操作", "输入：变更事件\n输出：日志条目"),
+    ("56", "Timing_I_Refresh_Manager", "Timing_I_Refresh_Manager - 重要度增量定时刷新", "定期刷新重要度（如复用计数更新）", "输入：定时信号\n输出：刷新任务队列"),
+    ("57", "Layer_Security_Gate", "Layer_Security_Gate - 层级流转安全闸门", "确保层级间流转符合安全规则", "输入：流转请求\n输出：允许/拒绝"),
+    ("58", "Issue_Cache_Library", "疑问议题缓存库 (Issue_Cache_Library)", "缓存 ECC 未决推理项，供后续学习", "输入：ECC认知层不确定推理、逻辑断点、未完成推理、待确认认知项\n输出：待解疑问清单、延后学习任务、认知补全参考数据"),
+    ("59", "World_Model_Library", "独立世界模型库 (World_Model_Library)", "维护物理+社会双维度环境表征", "输入：多模态全局感知、环境动态变更、物体特征更新、空间拓扑数据\n输出：物体属性基底、物理约束规则、实时环境图谱、场景先验数据"),
+    ("60", "Social_Mind_Rules_Library", "社会心智规则库 (Social_Mind_Rules_Library)", "存储社交规范与人际交互模型", "输入：ECC社会心智模块社交样本、人际感知、人文行为、交互记录\n输出：社交约束准则、人情行为参考、表情交互匹配、场景礼仪规范")
+]
+
+os.makedirs("modules", exist_ok=True)
+
+for num, en_name, cn_name, resp, io in modules:
+    filename = f"modules/{num}_{en_name}.txt"
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write(f"[Module ID]\n{num}\n\n")
+        f.write(f"[Module Name]\n{cn_name}\n\n")
+        f.write(f"[Responsibility]\n{resp}\n\n")
+        f.write(f"[Input/Output]\n{io}\n")
+    print(f"Created: {filename}")
+
+print("All 60 module files created successfully.")
+```
+
+运行此脚本后，会在当前目录生成 modules/ 文件夹及全部 60 个 .txt 文件。
+
+
+
+| 版本 | 日期 | 修改说明 |
+|------|------|----------|
+| v1.0 | 2026-05-03 | 初始版本 |
+
+
