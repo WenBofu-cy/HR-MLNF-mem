@@ -14,7 +14,7 @@
 - 与大模型松耦合协同，专注记忆与经验沉淀  
 
  **完整规范**  
-详见：[MLNF-Mem-V2.0-Spec.md](./MLNF-Mem-V2.0-Spec.md)
+详见：[MLNF-Mem-V2.0-Spec.md](./MLNF-Mem-V2.3-Spec.md)
 
  **开源协议**  
 本项目采用 **CC BY 4.0**（知识共享 署名 4.0 国际）许可证。  
