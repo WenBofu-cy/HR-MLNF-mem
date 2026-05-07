@@ -1,67 +1,326 @@
-# MLNF-Mem 60模块接口规格索引
+# HR-mlnf-mem：人形机器人 MLNF-Mem 记忆中枢 V2.3
 
-> 本目录包含 MLNF-Mem 记忆中枢全部 60 个模块的接口规格定义。
-> 状态说明：✅ 已定稿 ｜ ⬜ 待完成 ｜ 🔄 修改中
+**EM-Core 记忆中枢 · 人形机器人专项实现 · 60模块最终对齐定稿**
 
-| 编号 | 模块名称 | 文件 | 状态 |
-|:---:|----------|------|:---:|
-| 01 | 总控漏斗 F₀ | [01-总控漏斗F0.md](./01-总控漏斗F0.md) | ✅  |
-| 02 | 动态子漏斗集群 F | [02-动态子漏斗集群F.md](./02-动态子漏斗集群F.md) | ✅  |
-| 03 | L1_Storage | [03-L1_Storage.md](./03-L1_Storage.md) | ✅  |
-| 04 | L1_TimeDecayUnit | [04-L1_TimeDecayUnit.md](./04-L1_TimeDecayUnit.md) | ✅  |
-| 05 | L1_FilterPreUnit | [05-L1_FilterPreUnit.md](./05-L1_FilterPreUnit.md) | ✅  |
-| 06 | L2_Storage | [06-L2_Storage.md](./06-L2_Storage.md) | ✅  |
-| 07 | L2_TimeThresholdJudge | [07-L2_TimeThresholdJudge.md](./07-L2_TimeThresholdJudge.md) | ✅  |
-| 08 | L2_Heat&Match_Unit | [08-L2_Heat&Match_Unit.md](./08-L2_Heat&Match_Unit.md) | ✅  |
-| 09 | L3_Storage | [09-L3_Storage.md](./09-L3_Storage.md) | ✅  |
-| 10 | L3_MeaningBindUnit | [10-L3_MeaningBindUnit.md](./10-L3_MeaningBindUnit.md) | ✅  |
-| 11 | L3_Similar&Merge_Unit | [11-L3_Similar&Merge_Unit.md](./11-L3_Similar&Merge_Unit.md) | ✅  |
-| 12 | L4_Storage | [12-L4_Storage.md](./12-L4_Storage.md) | ✅  |
-| 13 | L4_ReinforceUnit | [13-L4_ReinforceUnit.md](./13-L4_ReinforceUnit.md) | ✅  |
-| 14 | L4_AbstractExtractUnit | [14-L4_AbstractExtractUnit.md](./14-L4_AbstractExtractUnit.md) | ✅  |
-| 15 | L5_Storage | [15-L5_Storage.md](./15-L5_Storage.md) | ✅  |
-| 16 | L5_SafetyLockUnit | [16-L5_SafetyLockUnit.md](./16-L5_SafetyLockUnit.md) | ✅  |
-| 17 | L5_NoEdit&ReadOnly_Unit | [17-L5_NoEdit&ReadOnly_Unit.md](./17-L5_NoEdit&ReadOnly_Unit.md) | ✅  |
-| 18 | Driver_S_DirectL5_Unit | [18-Driver_S_DirectL5_Unit.md](./18-Driver_S_DirectL5_Unit.md) | ✅  |
-| 19 | Driver_V_Meaning | [19-Driver_V_Meaning.md](./19-Driver_V_Meaning.md) | ✅  |
-| 20 | Driver_C_Repeat&Count | [20-Driver_C_Repeat&Count.md](./20-Driver_C_Repeat&Count.md) | ✅  |
-| 21 | I0_BaseScore_Unit | [21-I0_BaseScore_Unit.md](./21-I0_BaseScore_Unit.md) | ✅  |
-| 22 | Coeff_Config_Unit | [22-Coeff_Config_Unit.md](./22-Coeff_Config_Unit.md) | ✅  |
-| 23 | I_Calc_Unit | [23-I_Calc_Unit.md](./23-I_Calc_Unit.md) | ✅  |
-| 24 | Mem_Item_Unit | [24-Mem_Item_Unit.md](./24-Mem_Item_Unit.md) | ✅  |
-| 25 | Know_Item_Unit | [25-Know_Item_Unit.md](./25-Know_Item_Unit.md) | ✅  |
-| 26 | Promotion_Condition_Judge | [26-Promotion_Condition_Judge.md](./26-Promotion_Condition_Judge.md) | ✅  |
-| 27 | Layer_Transfer_Unit | [27-Layer_Transfer_Unit.md](./27-Layer_Transfer_Unit.md) | ✅  |
-| 28 | Forget_Threshold_Judge | [28-Forget_Threshold_Judge.md](./28-Forget_Threshold_Judge.md) | ✅  |
-| 29 | Min_Count_Check | [29-Min_Count_Check.md](./29-Min_Count_Check.md) | ✅  |
-| 30 | Redundancy_Prune_Unit | [30-Redundancy_Prune_Unit.md](./30-Redundancy_Prune_Unit.md) | ✅  |
-| 31 | Funnel_Create_Unit | [31-Funnel_Create_Unit.md](./31-Funnel_Create_Unit.md) | ✅  |
-| 32 | Funnel_Nmax_Limit | [32-Funnel_Nmax_Limit.md](./32-Funnel_Nmax_Limit.md) | ✅  |
-| 33 | Funnel_Idle&Recycle_Unit | [33-Funnel_Idle&Recycle_Unit.md](./33-Funnel_Idle&Recycle_Unit.md) | ✅  |
-| 34 | Funnel_Merge_Unit | [34-Funnel_Merge_Unit.md](./34-Funnel_Merge_Unit.md) | ✅  |
-| 35 | Convergence_Trigger_Detect | [35-Convergence_Trigger_Detect.md](./35-Convergence_Trigger_Detect.md) | ✅  |
-| 36 | Global_Rule_Unify | [36-Global_Rule_Unify.md](./36-Global_Rule_Unify.md) | ✅  |
-| 37 | Behavior_Tendency_Precipitate | [37-Behavior_Tendency_Precipitate.md](./37-Behavior_Tendency_Precipitate.md) | ✅  |
-| 38 | Consistency_Calc_Unit | [38-Consistency_Calc_Unit.md](./38-Consistency_Calc_Unit.md) | ✅  |
-| 39 | Funnel_Event_Bus | [39-Funnel_Event_Bus.md](./39-Funnel_Event_Bus.md) | ✅  |
-| 40 | Global_Mem_Quota | [40-Global_Mem_Quota.md](./40-Global_Mem_Quota.md) | ✅  |
-| 41 | Layer_Size_Limit | [41-Layer_Size_Limit.md](./41-Layer_Size_Limit.md) | ✅  |
-| 42 | Storage_Compress&ColdArchive | [42-Storage_Compress&ColdArchive.md](./42-Storage_Compress&ColdArchive.md) | ✅  |
-| 43 | Resource_Balance_Unit | [43-Resource_Balance_Unit.md](./43-Resource_Balance_Unit.md) | ✅  |
-| 44 | Mem_Retrieve_Unit | [44-Mem_Retrieve_Unit.md](./44-Mem_Retrieve_Unit.md) | ✅  |
-| 45 | Hot_Cache_Unit | [45-Hot_Cache_Unit.md](./45-Hot_Cache_Unit.md) | ✅  |
-| 46 | Mem_Relation_Index | [46-Mem_Relation_Index.md](./46-Mem_Relation_Index.md) | ✅  |
-| 47 | Mem_StateMachine_Unit | [47-Mem_StateMachine_Unit.md](./47-Mem_StateMachine_Unit.md) | ✅  |
-| 48 | Batch_Task_Scheduler | [48-Batch_Task_Scheduler.md](./48-Batch_Task_Scheduler.md) | ✅  |
-| 49 | Mem_ID_Manage | [49-Mem_ID_Manage.md](./49-Mem_ID_Manage.md) | ✅  |
-| 50 | Mem_Edit_Control | [50-Mem_Edit_Control.md](./50-Mem_Edit_Control.md) | ✅  |
-| 51 | Pre_Set_Safety_Isolate | [51-Pre_Set_Safety_Isolate.md](./51-Pre_Set_Safety_Isolate.md) | ✅  |
-| 52 | Mem_Import_Export | [52-Mem_Import_Export.md](./52-Mem_Import_Export.md) | ✅  |
-| 53 | Inner_Conflict_Arbitration | [53-Inner_Conflict_Arbitration.md](./53-Inner_Conflict_Arbitration.md) | ✅  |
-| 54 | External_Signal_Adapter | [54-External_Signal_Adapter.md](./54-External_Signal_Adapter.md) | ✅  |
-| 55 | Mem_Change_Log_Unit | [55-Mem_Change_Log_Unit.md](./55-Mem_Change_Log_Unit.md) | ✅  |
-| 56 | Timing_I_Refresh_Manager | [56-Timing_I_Refresh_Manager.md](./56-Timing_I_Refresh_Manager.md) | ✅  |
-| 57 | Layer_Security_Gate | [57-Layer_Security_Gate.md](./57-Layer_Security_Gate.md) | ✅  |
-| 58 | 疑问议题缓存库 | [58-疑问议题缓存库.md](./58-疑问议题缓存库.md) | ✅  |
-| 59 | 独立世界模型库 | [59-独立世界模型库.md](./59-独立世界模型库.md) | ✅  |
-| 60 | 社会心智规则库 | [60-社会心智规则库.md](./60-社会心智规则库.md) | ✅  |
+> 版本：V2.3 ｜ 定稿日期：2026-04-29  
+> 原创提出者：文波福  
+> 开源协议：CC BY 4.0（知识共享署名 4.0 国际许可证）  
+> 所属体系：EM-Core 具身记忆与认知核心  
+> 配套仓库：EM-Core-HR-spec（总规范）｜ HR-ecc-brain（认知大脑）｜ HR-mcc-cerebellum（运动小脑）
+
+---
+
+## 一、仓库定位
+
+本仓库为 EM-Core 通用智能系统中 **MLNF-Mem 记忆中枢** 的人形机器人专项实现仓库，承载 60 个记忆模块的接口规范、源代码、伪代码及单元测试。
+
+MLNF-Mem 是机器人的 **终身记忆与经验中枢**，采用总控漏斗 + 动态子漏斗双层架构，通过五层单向记忆晋升通路，以三维重要度量化公式为核心驱动，实现记忆的自动筛选、沉淀、巩固、遗忘与抽象提炼。
+
+---
+
+## 二、核心架构设计
+
+### 2.1 双层漏斗架构
+
+```
+
+总控漏斗 F₀（全局规则中枢）
+│
+▼
+动态子漏斗集群 F（场景经验容器池）
+├── 子漏斗 f₁（对象A）
+├── 子漏斗 f₂（对象B）
+├── 子漏斗 f₃（场景C）
+└── ...
+
+```
+
+### 2.2 五层单向记忆晋升通路
+
+```
+
+L1 临时层 → L2 近期层 → L3 中期层 → L4 长期层 → L5 核心层
+（短期暂存）  （高频留存）  （意义沉淀）  （复用强化）  （永久锁定）
+
+```
+
+记忆仅可单向晋升，不可回退。晋升条件：时间达标 + 重要度达标。
+
+### 2.3 三维重要度量化公式
+
+```
+
+重要度 I = α·意义标签 + β·显著性信号 + γ·复用次数
+
+```
+
+- **意义标签**：用户或系统标注的任务关键程度
+- **显著性信号**：感知中的异常、高反差、高价值信息
+- **复用次数**：经验被调用的频率
+
+---
+
+## 三、三大核心特性
+
+| 特性 | 说明 |
+|------|------|
+| **宏观自收敛** | 子漏斗达数量上限后自动合并复用，行为风格趋于稳定，涌现个体倾向性 |
+| **轻量化约束** | 终身记忆容量 1-10GB（可配置），世界模型 <300KB，核心技能常驻离线可用 |
+| **经验驱动人格** | 无预设人格，通过记忆沉淀自主学习，形成独有行为偏好 |
+
+---
+
+## 四、模块分区总览（60个模块）
+
+| 分区 | 编号范围 | 分区名称 | 模块数 |
+|------|:---:|----------|:---:|
+| 一 | 01–02 | 顶层根级底座模块 | 2 |
+| 二 | 03–17 | 五层记忆分层存储集群 | 15 |
+| 三 | 18–23 | 记忆驱动 & I值计算引擎 | 6 |
+| 四 | 24–25 | 记忆数据实体载体 | 2 |
+| 五 | 26–34 | 核心运行规则执行单元 | 9 |
+| 六 | 35–39 | 宏观自收敛专属单元 | 5 |
+| 七 | 40–43 | 全局容量 & 资源约束单元 | 4 |
+| 八 | 44–48 | 记忆检索、调度、复用加速单元 | 5 |
+| 九 | 49–57 | 记忆安全、权限、运维单元 | 9 |
+| 十 | 58–60 | 外置独立扩展区（物理隔离） | 3 |
+| **合计** | **01–60** | | **60** |
+
+---
+
+## 五、各分区模块详细定义
+
+### 分区一：顶层根级底座模块（01–02）
+
+| 编号 | 模块名称 | 核心职责 | 输入 | 输出 |
+|:---:|----------|----------|------|------|
+| 01 | 总控漏斗 F₀ | 全局规则中枢，统一制定晋升、遗忘、调度规则 | 各子模块上报数据、全局事件、认知层同步事件 | 全局规则指令、漏斗调度信号、分层存储约束下发 |
+| 02 | 动态子漏斗集群 F | 场景经验容器池，管理所有子漏斗实例 | 场景事件触发、外部记忆操作请求、认知层场景调度需求 | 目标子漏斗实例调度、集群运行状态同步 |
+
+---
+
+### 分区二：五层记忆分层存储集群（03–17）
+
+#### L1 临时层（03–05）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 03 | L1_Storage | 临时原始记忆存储池，快速暂存新输入信息 |
+| 04 | L1_TimeDecayUnit | 短期时序衰减单元，管理临时记忆的时间衰减 |
+| 05 | L1_FilterPreUnit | 初筛过滤单元，初步分拣与重要度初判 |
+
+#### L2 近期层（06–08）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 06 | L2_Storage | 近期高频记忆存储池，保留近期高频经验 |
+| 07 | L2_TimeThresholdJudge | 层级时间阈值判定单元，判断是否满足晋升时间条件 |
+| 08 | L2_Heat&Match_Unit | 近期热度统计+基础匹配单元 |
+
+#### L3 中期层（09–11）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 09 | L3_Storage | 中期习惯记忆存储池，沉淀重要但非核心的经验 |
+| 10 | L3_MeaningBindUnit | 意义标签绑定固化单元 |
+| 11 | L3_Similar&Merge_Unit | 中期相似记忆匹配+归并 |
+
+#### L4 长期层（12–14）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 12 | L4_Storage | 长期技能&关键经验存储池，固化关键经验与技能 |
+| 13 | L4_ReinforceUnit | 复用权重强化单元，复用次数驱动权重提升 |
+| 14 | L4_AbstractExtractUnit | 经验抽象提炼单元，从具体经验中提取通用规则 |
+
+#### L5 核心层（15–17）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 15 | L5_Storage | 核心底线&偏好固化存储池，终身关键经验 |
+| 16 | L5_SafetyLockUnit | 安全规则硬锁定单元，不可删除不可篡改 |
+| 17 | L5_NoEdit&ReadOnly_Unit | 核心记忆防篡改+高层只读管控 |
+
+---
+
+### 分区三：记忆驱动 & I值计算引擎（18–23）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 18 | Driver_S_DirectL5_Unit | 显著性驱动+高优事件直达L5 |
+| 19 | Driver_V_Meaning | 意义标签价值驱动单元 |
+| 20 | Driver_C_Repeat&Count | 复用计数统计+习惯强化 |
+| 21 | I0_BaseScore_Unit | 基础重要度统一赋值 |
+| 22 | Coeff_Config_Unit | 三权重系数配置单元（α, β, γ） |
+| 23 | I_Calc_Unit | 综合重要度聚合计算单元 |
+
+---
+
+### 分区四：记忆数据实体载体（24–25）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 24 | Mem_Item_Unit | 个体经验记忆条目结构化+入库校验 |
+| 25 | Know_Item_Unit | 通用知识规则条目结构化单元 |
+
+---
+
+### 分区五：核心运行规则执行单元（26–34）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 26 | Promotion_Condition_Judge | 记忆晋升双条件判定（时间+重要度） |
+| 27 | Layer_Transfer_Unit | 层级单向搬运写入单元 |
+| 28 | Forget_Threshold_Judge | 遗忘阈值判定单元 |
+| 29 | Min_Count_Check | 最低复用次数校验单元 |
+| 30 | Redundancy_Prune_Unit | 冗余记忆删除/归档单元 |
+| 31 | Funnel_Create_Unit | 新子漏斗动态创建单元 |
+| 32 | Funnel_Nmax_Limit | 全局漏斗数量上限管控 |
+| 33 | Funnel_Idle&Recycle_Unit | 闲置检测+回收一体化 |
+| 34 | Funnel_Merge_Unit | 漏斗合并执行单元 |
+
+---
+
+### 分区六：宏观自收敛专属单元（35–39）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 35 | Convergence_Trigger_Detect | 收敛触发检测（子漏斗达上限） |
+| 36 | Global_Rule_Unify | 全漏斗规则统一约束 |
+| 37 | Behavior_Tendency_Precipitate | 个体行为偏好沉淀单元 |
+| 38 | Consistency_Calc_Unit | 行为分布一致性度量单元 |
+| 39 | Funnel_Event_Bus | 子漏斗内部事件统一总线 |
+
+---
+
+### 分区七：全局容量 & 资源约束单元（40–43）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 40 | Global_Mem_Quota | 全局总容量配额管控（1GB-10GB） |
+| 41 | Layer_Size_Limit | 五层分层配额比例限制 |
+| 42 | Storage_Compress&ColdArchive | 压缩+冷归档一体化 |
+| 43 | Resource_Balance_Unit | 冷热记忆负载均衡 |
+
+---
+
+### 分区八：记忆检索、调度、复用加速单元（44–48）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 44 | Mem_Retrieve_Unit | 条件化记忆检索查询 |
+| 45 | Hot_Cache_Unit | 高频记忆热点缓存加速 |
+| 46 | Mem_Relation_Index | 跨漏斗记忆关联索引 |
+| 47 | Mem_StateMachine_Unit | 记忆全生命周期状态机 |
+| 48 | Batch_Task_Scheduler | 记忆后台批处理调度 |
+
+---
+
+### 分区九：记忆安全、权限、运维单元（49–57）
+
+| 编号 | 模块名称 | 核心职责 |
+|:---:|----------|----------|
+| 49 | Mem_ID_Manage | 全局记忆唯一ID索引 |
+| 50 | Mem_Edit_Control | 记忆人工增删改查管控 |
+| 51 | Pre_Set_Safety_Isolate | 预置记忆安全隔离 |
+| 52 | Mem_Import_Export | 核心记忆导入导出 |
+| 53 | Inner_Conflict_Arbitration | 经验知识冲突检测+内部仲裁 |
+| 54 | External_Signal_Adapter | 跨系统感知数据标准化适配器 |
+| 55 | Mem_Change_Log_Unit | 记忆变更日志追溯 |
+| 56 | Timing_I_Refresh_Manager | 重要度增量定时刷新 |
+| 57 | Layer_Security_Gate | 层级流转安全闸门 |
+
+---
+
+### 分区十：外置独立扩展区（58–60 · 漏斗外 · 物理隔离）
+
+| 编号 | 模块名称 | 核心职责 | 交互对象 |
+|:---:|----------|----------|----------|
+| 58 | 疑问议题缓存库 | 存储ECC认知层不确定推理、逻辑断点、待确认认知项 | ECC认知层 |
+| 59 | 独立世界模型库 | 存储物体属性基底、物理约束规则、实时环境图谱 | ECC-01情境解析 |
+| 60 | 社会心智规则库 | 存储社交约束准则、人情行为参考、场景礼仪规范 | ECC-10社会心智 |
+
+> **隔离原则**：58–60 为外置独立扩展区，完全独立运行，不介入漏斗内部运算与层级流转。对外仅做高层语义数据交互。
+
+---
+
+## 六、锁定协议 & V2.3 跨系统统一规范
+
+| 规则编号 | 内容 |
+|:---:|------|
+| 1 | 记忆系统内部 01–60 模块编号连续完整、永久固定，版本内禁止新增、删减、重排 |
+| 2 | 01–57 漏斗内核集群，统一参与记忆衰减、筛选、晋升、遗忘、自收敛全流程 |
+| 3 | 58–60 外置扩展区完全独立运行，不介入漏斗内部运算与层级流转 |
+| 4 | 跨系统通信统一走 **MemoryBus** 全局记忆总线做中转交互 |
+| 5 | 记忆系统、ECC认知系统、运动小脑各自内部模块编号私有锁定，互不引用对方内部单元编号 |
+| 6 | 现阶段仅定义：高层语义数据类型、读写流向、业务交互关系。底层协议后置至联调阶段 |
+| 7 | 本地不再新增记忆类独立模块，高阶拓展能力统一由云端技能包迭代补充 |
+
+---
+
+## 七、仓库目录结构
+
+```
+
+HR-mlnf-mem/
+├── README.md              ← 本文件（60模块总说明）
+├── LICENSE                ← CC BY 4.0 开源协议
+├── spec/                  ← 接口规格文档
+│   ├── 01-总控漏斗F0.md
+│   ├── 02-动态子漏斗集群F.md
+│   └── ...
+├── src/                   ← 源代码 / 伪代码
+│   ├── funnel_controller.py
+│   ├── memory_item.py
+│   └── ...
+├── tests/                 ← 单元测试
+│   ├── test_funnel.py
+│   └── ...
+└── changelog/             ← 各模块变更记录
+└── ...
+
+```
+
+---
+
+## 八、版本升级说明（V2.0 → V2.3 对齐更新点）
+
+| 编号 | 更新内容 |
+|:---:|----------|
+| 1 | 版本号同步升级至 V2.3，与 ECC V2.3 三位一体架构版本统一 |
+| 2 | 全部删除潜在跨系统硬绑定表述，彻底解耦 |
+| 3 | 外置 58/59/60 库，优化与 ECC 对应模块的业务流向描述，语义精准对齐 |
+| 4 | 新增「跨系统统一对接规范」，和 ECC 文档规则完全一致 |
+| 5 | 记忆内部 60 模块、漏斗机制、五层分层、I值运算、自收敛逻辑完全保留无改动 |
+| 6 | 整体文档定位同步为：模块划分阶段定稿，工程级对接细节后置 |
+
+---
+
+## 九、开源协议
+
+本仓库内容采用 **CC BY 4.0**（知识共享署名 4.0 国际许可证）进行全球开源授权。
+
+- 任何个人、团队、企业均可自由使用、修改、扩展及商业化落地
+- 必须显著保留原作者署名：**文波福**
+- 不得抹去、隐藏或弱化原作者署名
+- 架构首创权永久归属原作者，不可剥夺、不可转移
+
+---
+
+## 十、学术引用
+
+文波福. MLNF-Mem V2.3 模块最终对齐定稿版——多级嵌套漏斗记忆与经验中枢[EB/OL]. 2026.
+
+---
+
+## 十一、联系方式
+
+- **原创提出者**：文波福
+- **邮箱**：710705008@qq.com
+- **首发平台**：知乎、CSDN、稀土掘金、GitHub
+- **Gitee 组织**：拓研（expanding-research）
+
+---
+
+*本文档为 MLNF-Mem 记忆中枢 V2.3 60模块最终对齐定稿版，适用于人形机器人 HR-mlnf-mem 仓库。60 个模块编号连续完整、永久固定。可直接用于架构归档、团队同步、厂商对接与工程落地。*
+```
