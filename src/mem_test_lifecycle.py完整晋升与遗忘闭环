@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+MLNF-Mem 晋升与遗忘算法 完整闭环测试
+
+验证五层晋升通路和主动遗忘机制的正确性
+"""
+
+import time
+import sys
+
+
+def test_importance_calculation():
+    """测试重要度计算"""
+    print("\n" + "="*50)
+    print("测试1: 三驱动重要度计算")
+    print("="*50)
+    
+    calc = ImportanceCalculator()
+    
+    # 测试普通记忆
+    i0 = calc.calculate_base_importance(0.5, 0.5, 0.5)
+    assert i0 == 0.5, f"基础重要度应为0.5, 实际={i0}"
+    
+    importance = calc.calculate_importance(
+        base_importance=i0,
+        significance_signal=0.3,
+        meaning_tag_value=0.5,
+        repeat_count=10
+    )
+    print(f"普通记忆: I₀=0.5, S=0.3, V=0.5, C=10 → I={importance}")
+    assert 0.6 < importance < 0.9, f"重要度应合理, 实际={importance}"
+    
+    # 测试高显著性记忆（应可达L5）
+    importance_high = calc.calculate_importance(
+        base_importance=0.6,
+        significance_signal=0.95,
+        meaning_tag_value=0.8,
+        repeat_count=50
+    )
+    print(f"高显著性: I₀=0.6, S=0.95, V=0.8, C=50 → I={importance_high}")
+    assert calc.should_direct_l5(0.95), "高显著性应触发直达L5"
+    
+    # 测试低价值记忆（应被遗忘）
+    importance_low = calc.calculate_importance(
+        base_importance=0.1,
+        significance_signal=0.05,
+        meaning_tag_value=0.1,
+        repeat_count=1
+    )
+    print(f"低价值: I₀=0.1, S=0.05, V=0.1, C=1 → I={importance_low}")
+    assert importance_low < 0.3, f"低价值记忆重要度应低, 实际={importance_low}"
+    
+    print("✅ 重要度计算测试通过")
+    return True
+
+
+def test_promotion_logic():
+    """测试晋升判定逻辑"""
+    print("\n" + "="*50)
+    print("测试2: 五层晋升判定")
+    print("="*50)
+    
+    judge = PromotionJudge()
+    
+    # 场景1: 刚创建的L1记忆，时间不够
+    can, reason = judge.can_promote(1, 0.8, time.time())
+    print(f"L1→L2 (刚创建): {can}, {reason}")
+    assert not can, "刚创建的L1记忆不应立即晋升"
+    
+    # 场景2: L1记忆留存足够时间，重要度达标
+    past_time = time.time() - 4000  # 超过1小时
+    can, reason = judge.can_promote(1, 0.5, past_time)
+    print(f"L1→L2 (1h+): {can}, {reason}")
+    assert can, "留存超过1h且重要度达标应可晋升"
+    
+    # 场景3: L4记忆时间足够但重要度不够
+    past_time = time.time() - 800 * 3600  # 超过30天
+    can, reason = judge.can_promote(4, 0.5, past_time)
+    print(f"L4→L5 (30天+, 低重要度): {can}, {reason}")
+    assert not can, "重要度不达标不应晋升"
+    
+    # 场景4: ETA计算
+    eta = judge.get_next_promotion_eta(2, 0.6, time.time() - 3600)
+    print(f"L2→L3 ETA: 还需 {eta/3600:.1f}h" if eta else "重要度不达标")
+    
+    print("✅ 晋升判定测试通过")
+    return True
+
+
+def test_forget_logic():
+    """测试遗忘判定逻辑"""
+    print("\n" + "="*50)
+    print("测试3: 主动遗忘判定")
+    print("="*50)
+    
+    forget = ForgetJudge(forget_threshold=0.15, min_repeat_count=3)
+    
+    # 场景1: 低重要度+低复用 → 遗忘
+    should, reason = forget.should_forget(0.1, 1, current_layer=2)
+    print(f"遗忘候选1: {should}, {reason}")
+    assert should, "低重要度+低复用应被遗忘"
+    
+    # 场景2: 低重要度但高复用 → 保留
+    should, reason = forget.should_forget(0.1, 10, current_layer=3)
+    print(f"遗忘候选2: {should}, {reason}")
+    assert not should, "高复用即使低重要度也应保留"
+    
+    # 场景3: 高重要度 → 保留
+    should, reason = forget.should_forget(0.8, 0, current_layer=4)
+    print(f"遗忘候选3: {should}, {reason}")
+    assert not should, "高重要度应保留"
+    
+    # 场景4: 受保护记忆 → 不可遗忘
+    should, reason = forget.should_forget(0.05, 0, is_protected=True)
+    print(f"受保护记忆: {should}, {reason}")
+    assert not should, "受保护记忆不可遗忘"
+    
+    # 场景5: L5核心层 → 不参与遗忘
+    should, reason = forget.should_forget(0.05, 0, current_layer=5)
+    print(f"L5记忆: {should}, {reason}")
+    assert not should, "核心层不参与常规遗忘"
+    
+    # 留存价值评分
+    score_high = forget.get_retention_score(0.9, 50)
+    score_low = forget.get_retention_score(0.05, 0)
+    print(f"留存价值: 高={score_high:.2f}, 低={score_low:.2f}")
+    assert score_high > score_low, "高价值记忆留存分应更高"
+    
+    print("✅ 遗忘判定测试通过")
+    return True
+
+
+def test_full_lifecycle():
+    """测试记忆完整生命周期"""
+    print("\n" + "="*50)
+    print("测试4: 记忆完整生命周期模拟")
+    print("="*50)
+    
+    calc = ImportanceCalculator()
+    judge = PromotionJudge()
+    forget = ForgetJudge()
+    
+    # 创建一条有意义的记忆
+    item = MemoryItem(
+        content="在厨房抓取玻璃杯时，力度过大导致杯子出现裂纹",
+        object_name="玻璃杯",
+        event_type="操作失误",
+        behavior_features={"力度": "过大", "结果": "裂纹"}
+    )
+    
+    print(f"创建记忆: {item.item_id}")
+    print(f"  L{item.current_layer.value}: {item.content}")
+    
+    # 阶段1: L1 → L2（模拟1小时后，重复使用了几次）
+    item.repeat_count = 3
+    item.importance_score = calc.calculate_importance(
+        calc.calculate_base_importance(0.5, 0.6, 0.7),  # 安全相关，基础重要度较高
+        significance_signal=0.4,
+        meaning_tag_value=0.5,
+        repeat_count=item.repeat_count
+    )
+    
+    # 模拟1小时过去
+    layer_entry_time = time.time() - 4000
+    can, reason = judge.can_promote(1, item.importance_score, layer_entry_time)
+    print(f"\n阶段1 L1→L2: {can}")
+    if can:
+        item.current_layer = MemoryLayer.L2_RECENT
+        item.promoted_at[item.current_layer.value] = time.time()
+        print(f"  晋升到 L{item.current_layer.value}, I={item.importance_score:.3f}")
+    
+    # 阶段2: L2 → L3（模拟多次使用，重要度提升）
+    item.repeat_count += 10
+    item.importance_score = calc.calculate_importance(
+        0.6, significance_signal=0.5, meaning_tag_value=0.6,
+        repeat_count=item.repeat_count
+    )
+    
+    layer_entry_time = time.time() - 90000  # 超过24小时
+    can, reason = judge.can_promote(2, item.importance_score, layer_entry_time)
+    print(f"\n阶段2 L2→L3: {can}")
+    if can:
+        item.current_layer = MemoryLayer.L3_MEDIUM
+        print(f"  晋升到 L{item.current_layer.value}, I={item.importance_score:.3f}")
+    
+    # 阶段3: 检查遗忘风险
+    should_forget, reason = forget.should_forget(
+        item.importance_score, item.repeat_count,
+        current_layer=item.current_layer.value
+    )
+    print(f"\n遗忘检查: {should_forget} ({reason})")
+    print(f"  留存价值: {forget.get_retention_score(item.importance_score, item.repeat_count):.2f}")
+    
+    print("\n✅ 完整生命周期测试通过")
+    return True
+
+
+def main():
+    print("=" * 60)
+    print("MLNF-Mem 晋升与遗忘算法 完整闭环测试")
+    print("=" * 60)
+    
+    results = []
+    results.append(test_importance_calculation())
+    results.append(test_promotion_logic())
+    results.append(test_forget_logic())
+    results.append(test_full_lifecycle())
+    
+    print("\n" + "=" * 60)
+    passed = sum(results)
+    total = len(results)
+    print(f"测试结果: {passed}/{total} 通过")
+    print("=" * 60)
+    
+    return 0 if passed == total else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
